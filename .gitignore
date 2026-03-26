@@ -26,3 +26,6 @@ pnpm-debug.log*
 .idea
 .DS_Store
 *.sw?
+
+# Deployment helper scripts (may contain credentials)
+push-to-github.command
