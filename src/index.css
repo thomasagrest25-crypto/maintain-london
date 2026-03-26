@@ -5,3 +5,19 @@
 html { scroll-behavior: smooth; }
 body { background: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; color: #666666; overflow-x: hidden; }
 h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .nav-logo { height: 72px !important; }
+  .nav-grid { grid-template-columns: 1fr auto !important; }
+  .nav-links { display: none !important; }
+  .hero-title { font-size: 28px !important; line-height: 1.2 !important; }
+  .hero-sub { font-size: 15px !important; }
+  .section-pad { padding: 48px 16px !important; }
+  .two-col { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .services-grid { grid-template-columns: 1fr !important; }
+  .gallery-masonry { column-count: 1 !important; }
+  .checkatrade-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .footer-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+  .section-heading { font-size: 26px !important; }
+}

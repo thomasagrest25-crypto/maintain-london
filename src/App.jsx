@@ -69,16 +69,16 @@ function Header() {
 
       {/* Main nav */}
       <div style={{ backgroundColor: '#ffffff' }}>
-        <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '16px 24px', display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center' }}>
+        <div className="nav-grid" style={{ maxWidth: '1280px', margin: '0 auto', padding: '16px 24px', display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center' }}>
           {/* Logo */}
           <img
             src="/images/maintain_london_logo.jpg"
             alt="Maintain London"
-            style={{ height: '120px', width: 'auto', objectFit: 'contain' }}
+            className="nav-logo" style={{ height: '120px', width: 'auto', objectFit: 'contain' }}
           />
 
           {/* Nav links */}
-          <nav style={{ display: 'flex', alignItems: 'center', gap: '32px', justifySelf: 'center' }}>
+          <nav className="nav-links" style={{ display: 'flex', alignItems: 'center', gap: '32px', justifySelf: 'center' }}>
             {[
               ['Services', '#services'],
               ['About', '#about'],
@@ -176,6 +176,7 @@ function Hero() {
       >
         {/* H1 first */}
         <motion.h1
+          className="hero-title"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: 'easeOut' }}
@@ -414,7 +415,7 @@ function Services() {
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(480px, 1fr))',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(480px, 100%), 1fr))',
             gap: '40px',
           }}
         >
@@ -549,6 +550,7 @@ function Gallery() {
         </FadeInUp>
 
         <div
+          className="gallery-masonry"
           style={{
             columnCount: 3,
             columnGap: '16px',
@@ -592,6 +594,7 @@ function Checkatrade() {
     <section style={{ backgroundColor: '#f9fafb', padding: '80px 24px' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
         <div
+          className="two-col"
           style={{
             display: 'grid',
             gridTemplateColumns: '45% 55%',
@@ -722,6 +725,7 @@ function Landlords() {
     >
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
         <div
+          className="two-col"
           style={{
             display: 'grid',
             gridTemplateColumns: '1fr 1fr',
@@ -839,6 +843,7 @@ function CTAStrip() {
     >
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
         <div
+          className="two-col"
           style={{
             display: 'grid',
             gridTemplateColumns: '1fr 1fr',
@@ -916,6 +921,7 @@ function Contact() {
     >
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
         <div
+          className="two-col"
           style={{
             display: 'grid',
             gridTemplateColumns: '1fr 1fr',
@@ -1128,6 +1134,7 @@ function Footer() {
       {/* Top row */}
       <div style={{ padding: '60px 24px' }}>
         <div
+          className="footer-grid"
           style={{
             maxWidth: '1280px',
             margin: '0 auto',
