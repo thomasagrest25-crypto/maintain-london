@@ -1,4 +1,14 @@
-import { useRef } from 'react'
+import { useRef, useState, useEffect } from 'react'
+
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768)
+  useEffect(() => {
+    const handler = () => setIsMobile(window.innerWidth < 768)
+    window.addEventListener('resize', handler)
+    return () => window.removeEventListener('resize', handler)
+  }, [])
+  return isMobile
+}
 import { motion, useInView } from 'framer-motion'
 import {
   Wrench,
@@ -32,6 +42,7 @@ function FadeInUp({ children, delay = 0 }) {
 
 // ─── Header ───────────────────────────────────────────────────────────────────
 function Header() {
+  const isMobile = useIsMobile()
   return (
     <header
       className="sticky top-0 z-50"
@@ -69,16 +80,16 @@ function Header() {
 
       {/* Main nav */}
       <div style={{ backgroundColor: '#ffffff' }}>
-        <div className="nav-grid" style={{ maxWidth: '1280px', margin: '0 auto', padding: '16px 24px', display: 'grid', gridTemplateColumns: '1fr auto 1fr', alignItems: 'center' }}>
+        <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '16px 24px', display: 'grid', gridTemplateColumns: isMobile ? '1fr auto' : '1fr auto 1fr', alignItems: 'center' }}>
           {/* Logo */}
           <img
             src="/images/maintain_london_logo.jpg"
             alt="Maintain London"
-            className="nav-logo" style={{ height: '120px', width: 'auto', objectFit: 'contain' }}
+            style={{ height: isMobile ? '64px' : '120px', width: 'auto', objectFit: 'contain' }}
           />
 
           {/* Nav links */}
-          <nav className="nav-links" style={{ display: 'flex', alignItems: 'center', gap: '32px', justifySelf: 'center' }}>
+          <nav style={{ display: isMobile ? 'none' : 'flex', alignItems: 'center', gap: '32px', justifySelf: 'center' }}>
             {[
               ['Services', '#services'],
               ['About', '#about'],
@@ -143,6 +154,7 @@ function Header() {
 
 // ─── Hero ─────────────────────────────────────────────────────────────────────
 function Hero() {
+  const isMobile = useIsMobile()
   return (
     <section style={{ position: 'relative', overflow: 'hidden', backgroundColor: '#141419' }}>
       {/* Background video */}
@@ -172,18 +184,17 @@ function Hero() {
         zIndex: 1,
       }} />
       <div
-        style={{ maxWidth: '1280px', margin: '0 auto', padding: '80px 24px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', zIndex: 2 }}
+        style={{ maxWidth: '1280px', margin: '0 auto', padding: isMobile ? '48px 20px' : '80px 24px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', zIndex: 2 }}
       >
         {/* H1 first */}
         <motion.h1
-          className="hero-title"
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.7, ease: 'easeOut' }}
           style={{
             fontFamily: 'Poppins, sans-serif',
             fontWeight: 700,
-            fontSize: '52px',
+            fontSize: isMobile ? '30px' : '52px',
             color: '#ffffff',
             lineHeight: 1.15,
             marginBottom: '20px',
@@ -515,6 +526,7 @@ const galleryImages = [
 ]
 
 function Gallery() {
+  const isMobile = useIsMobile()
   return (
     <section
       id="work"
@@ -552,7 +564,7 @@ function Gallery() {
         <div
           className="gallery-masonry"
           style={{
-            columnCount: 3,
+            columnCount: isMobile ? 1 : 3,
             columnGap: '16px',
           }}
         >
@@ -590,6 +602,7 @@ const vettingItems = [
 ]
 
 function Checkatrade() {
+  const isMobile = useIsMobile()
   return (
     <section style={{ backgroundColor: '#f9fafb', padding: '80px 24px' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
@@ -597,7 +610,7 @@ function Checkatrade() {
           className="two-col"
           style={{
             display: 'grid',
-            gridTemplateColumns: '45% 55%',
+            gridTemplateColumns: isMobile ? '1fr' : '45% 55%',
             gap: '60px',
             alignItems: 'center',
           }}
@@ -681,7 +694,7 @@ function Checkatrade() {
           <div
             style={{
               display: 'grid',
-              gridTemplateColumns: '1fr 1fr',
+              gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',
               gap: '12px',
             }}
           >
@@ -718,6 +731,7 @@ function Checkatrade() {
 
 // ─── Landlords ────────────────────────────────────────────────────────────────
 function Landlords() {
+  const isMobile = useIsMobile()
   return (
     <section
       id="landlords"
@@ -728,7 +742,7 @@ function Landlords() {
           className="two-col"
           style={{
             display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
+            gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',
             gap: '60px',
             alignItems: 'start',
           }}
@@ -832,6 +846,7 @@ function Landlords() {
 
 // ─── CTA Strip ────────────────────────────────────────────────────────────────
 function CTAStrip() {
+  const isMobile = useIsMobile()
   return (
     <section
       style={{
@@ -846,7 +861,7 @@ function CTAStrip() {
           className="two-col"
           style={{
             display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
+            gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',
             gap: '40px',
             alignItems: 'center',
           }}
@@ -914,6 +929,7 @@ function CTAStrip() {
 
 // ─── Contact Form ─────────────────────────────────────────────────────────────
 function Contact() {
+  const isMobile = useIsMobile()
   return (
     <section
       id="contact"
@@ -924,7 +940,7 @@ function Contact() {
           className="two-col"
           style={{
             display: 'grid',
-            gridTemplateColumns: '1fr 1fr',
+            gridTemplateColumns: isMobile ? '1fr' : '1fr 1fr',
             gap: '60px',
           }}
         >
@@ -1129,6 +1145,7 @@ function Contact() {
 
 // ─── Footer ───────────────────────────────────────────────────────────────────
 function Footer() {
+  const isMobile = useIsMobile()
   return (
     <footer style={{ backgroundColor: '#ffffff', borderTop: '1px solid #e2e2e2' }}>
       {/* Top row */}
@@ -1139,7 +1156,7 @@ function Footer() {
             maxWidth: '1280px',
             margin: '0 auto',
             display: 'grid',
-            gridTemplateColumns: '1fr 2fr 1fr',
+            gridTemplateColumns: isMobile ? '1fr' : '1fr 2fr 1fr',
             gap: '48px',
           }}
         >
