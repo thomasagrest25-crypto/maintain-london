@@ -1,14 +1,4 @@
 import { useRef, useState, useEffect } from 'react'
-
-function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768)
-  useEffect(() => {
-    const handler = () => setIsMobile(window.innerWidth < 768)
-    window.addEventListener('resize', handler)
-    return () => window.removeEventListener('resize', handler)
-  }, [])
-  return isMobile
-}
 import { motion, useInView } from 'framer-motion'
 import {
   Wrench,
@@ -23,6 +13,16 @@ import {
   ChevronRight,
 } from 'lucide-react'
 import './index.css'
+
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(() => typeof window !== 'undefined' && window.innerWidth < 768)
+  useEffect(() => {
+    const handler = () => setIsMobile(window.innerWidth < 768)
+    window.addEventListener('resize', handler)
+    return () => window.removeEventListener('resize', handler)
+  }, [])
+  return isMobile
+}
 
 // ─── FadeInUp wrapper ─────────────────────────────────────────────────────────
 function FadeInUp({ children, delay = 0 }) {
@@ -51,7 +51,7 @@ function Header() {
       {/* Top bar */}
       <div style={{ backgroundColor: '#141419' }}>
         <div
-          style={{ maxWidth: '1280px', margin: '0 auto', padding: '6px 24px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
+          style={{ maxWidth: '1280px', margin: '0 auto', padding: '6px 16px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}
         >
           <a
             href="tel:07XXXXXXXXX"
@@ -65,58 +65,69 @@ function Header() {
           >
             07XXX XXX XXX
           </a>
-          <span
-            style={{
-              color: '#ffffff',
-              fontFamily: 'Plus Jakarta Sans, sans-serif',
-              fontSize: '10px',
-              fontWeight: 400,
-            }}
-          >
-            East London's Trusted Plumbers
-          </span>
+          {!isMobile && (
+            <span
+              style={{
+                color: '#ffffff',
+                fontFamily: 'Plus Jakarta Sans, sans-serif',
+                fontSize: '10px',
+                fontWeight: 400,
+              }}
+            >
+              East London's Trusted Plumbers
+            </span>
+          )}
         </div>
       </div>
 
       {/* Main nav */}
       <div style={{ backgroundColor: '#ffffff' }}>
-        <div style={{ maxWidth: '1280px', margin: '0 auto', padding: '16px 24px', display: 'grid', gridTemplateColumns: isMobile ? '1fr auto' : '1fr auto 1fr', alignItems: 'center' }}>
+        <div style={{
+          maxWidth: '1280px',
+          margin: '0 auto',
+          padding: isMobile ? '12px 16px' : '16px 24px',
+          display: 'grid',
+          gridTemplateColumns: isMobile ? '1fr auto' : '1fr auto 1fr',
+          alignItems: 'center',
+        }}>
           {/* Logo */}
           <img
             src="/images/maintain_london_logo.jpg"
             alt="Maintain London"
-            style={{ height: isMobile ? '64px' : '120px', width: 'auto', objectFit: 'contain' }}
+            style={{ height: isMobile ? '60px' : '120px', width: 'auto', objectFit: 'contain' }}
           />
 
           {/* Nav links */}
-          <nav style={{ display: isMobile ? 'none' : 'flex', alignItems: 'center', gap: '32px', justifySelf: 'center' }}>
-            {[
-              ['Services', '#services'],
-              ['About', '#about'],
-              ['Our Work', '#work'],
-              ['Landlords', '#landlords'],
-              ['Contact', '#contact'],
-            ].map(([label, href]) => (
-              <a
-                key={label}
-                href={href}
-                style={{
-                  fontFamily: 'Outfit, sans-serif',
-                  fontWeight: 500,
-                  fontSize: '12px',
-                  textTransform: 'uppercase',
-                  letterSpacing: '1px',
-                  color: '#141419',
-                  textDecoration: 'none',
-                  transition: 'color 0.2s',
-                }}
-                onMouseEnter={(e) => (e.target.style.color = '#FF6B00')}
-                onMouseLeave={(e) => (e.target.style.color = '#141419')}
-              >
-                {label}
-              </a>
-            ))}
-          </nav>
+          {!isMobile && (
+            <nav style={{ display: 'flex', alignItems: 'center', gap: '32px', justifySelf: 'center' }}>
+              {[
+                ['Services', '#services'],
+                ['About', '#about'],
+                ['Our Work', '#work'],
+                ['Landlords', '#landlords'],
+                ['Contact', '#contact'],
+              ].map(([label, href]) => (
+                <a
+                  key={label}
+                  href={href}
+                  style={{
+                    fontFamily: 'Outfit, sans-serif',
+                    fontWeight: 500,
+                    fontSize: '12px',
+                    textTransform: 'uppercase',
+                    letterSpacing: '1px',
+                    color: '#141419',
+                    textDecoration: 'none',
+                    transition: 'color 0.2s',
+                  }}
+                  onMouseEnter={(e) => (e.target.style.color = '#FF6B00')}
+                  onMouseLeave={(e) => (e.target.style.color = '#141419')}
+                >
+                  {label}
+                </a>
+              ))}
+            </nav>
+          )}
 
           {/* CTA button */}
           <a
@@ -127,13 +138,14 @@ function Header() {
               color: '#FF6B00',
               backgroundColor: 'transparent',
               borderRadius: '3px',
-              padding: '8px 20px',
+              padding: isMobile ? '7px 14px' : '8px 20px',
               fontFamily: 'Poppins, sans-serif',
               fontWeight: 500,
-              fontSize: '13px',
+              fontSize: isMobile ? '11px' : '13px',
               textDecoration: 'none',
               transition: 'background-color 0.2s, color 0.2s',
               display: 'inline-block',
+              whiteSpace: 'nowrap',
             }}
             onMouseEnter={(e) => {
               e.target.style.backgroundColor = '#FF6B00'
@@ -184,7 +196,17 @@ function Hero() {
         zIndex: 1,
       }} />
       <div
-        style={{ maxWidth: '1280px', margin: '0 auto', padding: isMobile ? '48px 20px' : '80px 24px', textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', position: 'relative', zIndex: 2 }}
+        style={{
+          maxWidth: '1280px',
+          margin: '0 auto',
+          padding: isMobile ? '60px 16px' : '80px 24px',
+          textAlign: 'center',
+          display: 'flex',
+          flexDirection: 'column',
+          alignItems: 'center',
+          position: 'relative',
+          zIndex: 2,
+        }}
       >
         {/* H1 first */}
         <motion.h1
@@ -194,7 +216,7 @@ function Hero() {
           style={{
             fontFamily: 'Poppins, sans-serif',
             fontWeight: 700,
-            fontSize: isMobile ? '30px' : '52px',
+            fontSize: isMobile ? '28px' : '52px',
             color: '#ffffff',
             lineHeight: 1.15,
             marginBottom: '20px',
@@ -232,7 +254,7 @@ function Hero() {
           transition={{ duration: 0.6, delay: 0.2, ease: 'easeOut' }}
           style={{
             fontFamily: 'Plus Jakarta Sans, sans-serif',
-            fontSize: '18px',
+            fontSize: isMobile ? '15px' : '18px',
             fontWeight: 400,
             color: '#aaaaaa',
             marginBottom: '36px',
@@ -247,7 +269,14 @@ function Hero() {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, delay: 0.3, ease: 'easeOut' }}
-          style={{ display: 'flex', gap: '16px', flexWrap: 'wrap', justifyContent: 'center' }}
+          style={{
+            display: 'flex',
+            gap: '16px',
+            flexDirection: isMobile ? 'column' : 'row',
+            alignItems: 'stretch',
+            width: isMobile ? '100%' : 'auto',
+            justifyContent: 'center',
+          }}
         >
           <a
             href="#contact"
@@ -260,7 +289,8 @@ function Hero() {
               fontWeight: 600,
               fontSize: '14px',
               textDecoration: 'none',
-              display: 'inline-block',
+              display: 'block',
+              textAlign: 'center',
             }}
           >
             Get a Free Quote
@@ -277,7 +307,8 @@ function Hero() {
               fontWeight: 600,
               fontSize: '14px',
               textDecoration: 'none',
-              display: 'inline-block',
+              display: 'block',
+              textAlign: 'center',
             }}
           >
             Our Services
@@ -305,10 +336,11 @@ function Hero() {
 
 // ─── Intro ────────────────────────────────────────────────────────────────────
 function Intro() {
+  const isMobile = useIsMobile()
   return (
     <section
       id="about"
-      style={{ backgroundColor: '#ffffff', padding: '80px 24px' }}
+      style={{ backgroundColor: '#ffffff', padding: isMobile ? '48px 16px' : '80px 24px' }}
     >
       <div
         style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center' }}
@@ -318,7 +350,7 @@ function Intro() {
             style={{
               fontFamily: 'Poppins, sans-serif',
               fontWeight: 600,
-              fontSize: '28px',
+              fontSize: isMobile ? '22px' : '28px',
               color: '#141419',
               lineHeight: 1.5,
               marginBottom: '20px',
@@ -382,10 +414,11 @@ const services = [
 ]
 
 function Services() {
+  const isMobile = useIsMobile()
   return (
     <section
       id="services"
-      style={{ backgroundColor: '#ffffff', padding: '80px 24px' }}
+      style={{ backgroundColor: '#ffffff', padding: isMobile ? '48px 16px' : '80px 24px' }}
     >
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
         {/* Label */}
@@ -412,7 +445,7 @@ function Services() {
             style={{
               fontFamily: 'Poppins, sans-serif',
               fontWeight: 700,
-              fontSize: '36px',
+              fontSize: isMobile ? '28px' : '36px',
               color: '#141419',
               textAlign: 'center',
               marginBottom: '48px',
@@ -422,11 +455,11 @@ function Services() {
           </h2>
         </FadeInUp>
 
-        {/* 2x2 Grid */}
+        {/* Grid */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(min(480px, 100%), 1fr))',
+            gridTemplateColumns: isMobile ? '1fr' : 'repeat(auto-fit, minmax(min(480px, 100%), 1fr))',
             gap: '40px',
           }}
         >
@@ -478,9 +511,10 @@ function Services() {
 
 // ─── Statement ────────────────────────────────────────────────────────────────
 function Statement() {
+  const isMobile = useIsMobile()
   return (
     <section
-      style={{ backgroundColor: '#f9fafb', padding: '80px 24px', textAlign: 'center' }}
+      style={{ backgroundColor: '#f9fafb', padding: isMobile ? '48px 16px' : '80px 24px', textAlign: 'center' }}
     >
       <div style={{ maxWidth: '750px', margin: '0 auto' }}>
         <FadeInUp>
@@ -488,7 +522,7 @@ function Statement() {
             style={{
               fontFamily: 'Poppins, sans-serif',
               fontWeight: 600,
-              fontSize: '26px',
+              fontSize: isMobile ? '20px' : '26px',
               color: '#141419',
               lineHeight: 1.5,
               marginBottom: '16px',
@@ -530,7 +564,7 @@ function Gallery() {
   return (
     <section
       id="work"
-      style={{ backgroundColor: '#ffffff', padding: '80px 24px' }}
+      style={{ backgroundColor: '#ffffff', padding: isMobile ? '48px 16px' : '80px 24px' }}
     >
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
         <FadeInUp>
@@ -604,7 +638,7 @@ const vettingItems = [
 function Checkatrade() {
   const isMobile = useIsMobile()
   return (
-    <section style={{ backgroundColor: '#f9fafb', padding: '80px 24px' }}>
+    <section style={{ backgroundColor: '#f9fafb', padding: isMobile ? '48px 16px' : '80px 24px' }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
         <div
           className="two-col"
@@ -660,7 +694,7 @@ function Checkatrade() {
                 style={{
                   fontFamily: 'Poppins, sans-serif',
                   fontWeight: 800,
-                  fontSize: '64px',
+                  fontSize: isMobile ? '48px' : '64px',
                   color: '#FF6B00',
                   lineHeight: 1,
                 }}
@@ -735,7 +769,7 @@ function Landlords() {
   return (
     <section
       id="landlords"
-      style={{ backgroundColor: '#141419', padding: '80px 24px' }}
+      style={{ backgroundColor: '#141419', padding: isMobile ? '48px 16px' : '80px 24px' }}
     >
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
         <div
@@ -853,7 +887,7 @@ function CTAStrip() {
         backgroundColor: '#ffffff',
         borderTop: '1px solid #e2e2e2',
         borderBottom: '1px solid #e2e2e2',
-        padding: '60px 24px',
+        padding: isMobile ? '40px 16px' : '60px 24px',
       }}
     >
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
@@ -915,7 +949,8 @@ function CTAStrip() {
                 fontWeight: 600,
                 fontSize: '14px',
                 textDecoration: 'none',
-                display: 'inline-block',
+                display: isMobile ? 'block' : 'inline-block',
+                textAlign: 'center',
               }}
             >
               Get a Free Quote →
@@ -933,7 +968,7 @@ function Contact() {
   return (
     <section
       id="contact"
-      style={{ backgroundColor: '#ffffff', padding: '80px 24px' }}
+      style={{ backgroundColor: '#ffffff', padding: isMobile ? '48px 16px' : '80px 24px' }}
     >
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
         <div
@@ -950,7 +985,7 @@ function Contact() {
               style={{
                 fontFamily: 'Poppins, sans-serif',
                 fontWeight: 700,
-                fontSize: '32px',
+                fontSize: isMobile ? '26px' : '32px',
                 color: '#141419',
                 marginBottom: '16px',
               }}
@@ -1043,6 +1078,7 @@ function Contact() {
                       color: '#141419',
                       backgroundColor: '#ffffff',
                       outline: 'none',
+                      boxSizing: 'border-box',
                     }}
                   />
                 </div>
@@ -1073,6 +1109,7 @@ function Contact() {
                     color: '#141419',
                     backgroundColor: '#ffffff',
                     outline: 'none',
+                    boxSizing: 'border-box',
                   }}
                 >
                   <option value="">Select a service...</option>
@@ -1114,6 +1151,7 @@ function Contact() {
                     backgroundColor: '#ffffff',
                     outline: 'none',
                     resize: 'vertical',
+                    boxSizing: 'border-box',
                   }}
                 />
               </div>
@@ -1149,7 +1187,7 @@ function Footer() {
   return (
     <footer style={{ backgroundColor: '#ffffff', borderTop: '1px solid #e2e2e2' }}>
       {/* Top row */}
-      <div style={{ padding: '60px 24px' }}>
+      <div style={{ padding: isMobile ? '40px 16px' : '60px 24px' }}>
         <div
           className="footer-grid"
           style={{
