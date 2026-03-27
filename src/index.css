@@ -2,8 +2,10 @@
 @import "tailwindcss";
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; overflow-x: hidden; }
 body { background: #ffffff; font-family: 'Plus Jakarta Sans', sans-serif; color: #666666; overflow-x: hidden; }
+img { max-width: 100%; height: auto; }
+p, span, h1, h2, h3, h4, h5, h6 { overflow-wrap: break-word; word-break: break-word; }
 h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
 
 /* ── Responsive ── */

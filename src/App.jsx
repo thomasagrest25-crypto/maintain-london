@@ -94,7 +94,7 @@ function Header() {
           <img
             src="/images/maintain_london_logo.jpg"
             alt="Maintain London"
-            style={{ height: isMobile ? '60px' : '120px', width: 'auto', objectFit: 'contain' }}
+            style={{ height: isMobile ? '52px' : '120px', width: 'auto', maxWidth: isMobile ? '150px' : '280px', objectFit: 'contain' }}
           />
 
           {/* Nav links */}
@@ -168,7 +168,7 @@ function Header() {
 function Hero() {
   const isMobile = useIsMobile()
   return (
-    <section style={{ position: 'relative', overflow: 'hidden', backgroundColor: '#141419' }}>
+    <section style={{ position: 'relative', overflow: 'hidden', backgroundColor: '#141419', minHeight: isMobile ? '80vh' : 'auto' }}>
       {/* Background video */}
       <video
         autoPlay
@@ -199,13 +199,14 @@ function Hero() {
         style={{
           maxWidth: '1280px',
           margin: '0 auto',
-          padding: isMobile ? '60px 16px' : '80px 24px',
+          padding: isMobile ? '80px 20px 60px' : '100px 24px 80px',
           textAlign: 'center',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
           position: 'relative',
           zIndex: 2,
+          width: '100%',
         }}
       >
         {/* H1 first */}
@@ -586,7 +587,7 @@ function Gallery() {
             style={{
               fontFamily: 'Poppins, sans-serif',
               fontWeight: 700,
-              fontSize: '36px',
+              fontSize: isMobile ? '26px' : '36px',
               color: '#141419',
               marginBottom: '32px',
             }}
@@ -669,7 +670,7 @@ function Checkatrade() {
               style={{
                 fontFamily: 'Poppins, sans-serif',
                 fontWeight: 700,
-                fontSize: '36px',
+                fontSize: isMobile ? '26px' : '36px',
                 color: '#141419',
                 marginBottom: '16px',
               }}
@@ -801,7 +802,7 @@ function Landlords() {
               style={{
                 fontFamily: 'Poppins, sans-serif',
                 fontWeight: 700,
-                fontSize: '36px',
+                fontSize: isMobile ? '26px' : '36px',
                 color: '#ffffff',
                 marginBottom: '20px',
               }}
@@ -906,7 +907,7 @@ function CTAStrip() {
               style={{
                 fontFamily: 'Poppins, sans-serif',
                 fontWeight: 600,
-                fontSize: '24px',
+                fontSize: isMobile ? '20px' : '24px',
                 color: '#141419',
                 marginBottom: '8px',
               }}
@@ -1365,12 +1366,14 @@ function Footer() {
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: '12px',
           }}
         >
           <img
             src="/images/maintain_london_logo.jpg"
             alt="Maintain London"
-            style={{ height: '32px', width: 'auto', objectFit: 'contain' }}
+            style={{ height: '32px', width: 'auto', maxWidth: '120px', objectFit: 'contain' }}
           />
           <p
             style={{
@@ -1390,7 +1393,7 @@ function Footer() {
 // ─── App ──────────────────────────────────────────────────────────────────────
 export default function App() {
   return (
-    <div>
+    <div style={{ overflowX: 'hidden' }}>
       <Header />
       <Hero />
       <Intro />
